@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de Comissões</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Rendimento/</div>
+        <div>
+          <h1>Dashboard de Comissões</h1>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="button primary" for="fileInput">Selecionar planilha</label>
+        <button class="button" type="button" id="resetFilters" disabled>Limpar filtros</button>
+        <input id="fileInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </div>
+    </header>
+
+    <div class="notice" id="notice"></div>
+
+    <section class="upload-zone" id="uploadZone">
+      <div>
+        <p class="upload-title">Selecione a planilha de comissões</p>
+        <p class="upload-subtitle"> Apenas funciona com arquivos .xlsx</p>
+      </div>
+      <div>
+        <label class="button primary" for="fileInput">Abrir arquivo </label>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" aria-live="polite">
+      <div class="summary-strip">
+        <div class="summary-item">
+          <div class="label">Registros</div>
+          <div class="summary-value" id="summaryRows">0</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Prêmio Total</div>
+          <div class="summary-value" id="summaryPremium">R$ 0,00</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Ticket Médio</div>
+          <div class="summary-value" id="summaryAvg">R$ 0,00</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Atualizado</div>
+          <div class="summary-value" id="summaryUpdated">--</div>
+        </div>
+      </div>
+
+      <form class="filters" id="filters">
+        <div class="filter-field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" data-filter="status"></select>
+        </div>
+        <div class="filter-field">
+          <label for="typeFilter">Tipo</label>
+          <select id="typeFilter" data-filter="tipoSeguro"></select>
+        </div>
+        <div class="filter-field">
+          <label for="monthFilter">Mês Pgto</label>
+          <select id="monthFilter" data-filter="mesPgto"></select>
+        </div>
+        <div class="filter-field">
+          <label for="regionalFilter">Regional</label>
+          <select id="regionalFilter" data-filter="regional"></select>
+        </div>
+        <div class="filter-field">
+          <label for="managerFilter">Gerente</label>
+          <select id="managerFilter" data-filter="gerente"></select>
+        </div>
+        <div class="filter-field">
+          <label for="supportFilter">Superintendente</label>
+          <select id="supportFilter" data-filter="supte"></select>
+        </div>
+        <div class="filter-field">
+          <label for="boletoFilter">Boleto</label>
+          <select id="boletoFilter" data-filter="boleto"></select>
+        </div>
+      </form>
+
+      <div class="metric-grid" id="metricGrid"></div>
+
+      <section class="charts-row">
+        <div>
+          <h2 class="panel-title">Prêmio por status</h2>
+          <div class="bar-list" id="statusBars"></div>
+        </div>
+        <div>
+          <h2 class="panel-title">Maiores grupos</h2>
+          <div class="rank-list" id="ranking"></div>
+        </div>
+      </section>
+
+      <div class="parameters" id="parameters"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
